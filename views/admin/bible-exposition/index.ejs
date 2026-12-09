@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Exposition | Admin</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="bg-[#f7f7f8] text-gray-900">
+  <div class="min-h-screen lg:grid lg:grid-cols-[280px_1fr]">
+    <%- include("../partials/admin-sidebar") %>
+
+    <main class="px-6 py-8 md:px-10 lg:px-12">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p class="mb-2 text-sm font-bold uppercase tracking-widest text-[#6B46C1]">Ministry Content</p>
+            <h1 class="mb-2 text-4xl font-extrabold text-gray-950">Bible Exposition</h1>
+            <p class="text-lg text-slate-600">
+              Prepare, review, publish, and manage Scripture exposition entries.
+            </p>
+          </div>
+
+          <a href="/admin/bible-exposition/new" class="inline-flex items-center justify-center rounded-2xl bg-[#6B46C1] px-6 py-3 font-bold text-white">
+            Add Exposition
+          </a>
+        </div>
+
+        <% if (success === "deleted") { %>
+          <div class="mb-6 rounded-2xl border border-green-200 bg-green-50 p-5 font-semibold text-green-700">
+            Exposition deleted successfully.
+          </div>
+        <% } %>
+
+        <% if (error) { %>
+          <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-5 font-semibold text-red-700">
+            <%= error %>
+          </div>
+        <% } %>
+
+        <div class="mb-8 grid grid-cols-3 gap-4">
+          <a href="/admin/bible-exposition" class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <p class="text-sm font-semibold text-slate-500">All</p>
+            <p class="mt-1 text-3xl font-extrabold text-gray-950"><%= counts.total %></p>
+          </a>
+          <a href="/admin/bible-exposition?status=draft" class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <p class="text-sm font-semibold text-slate-500">Drafts</p>
+            <p class="mt-1 text-3xl font-extrabold text-amber-700"><%= counts.drafts %></p>
+          </a>
+          <a href="/admin/bible-exposition?status=published" class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <p class="text-sm font-semibold text-slate-500">Published</p>
+            <p class="mt-1 text-3xl font-extrabold text-green-700"><%= counts.published %></p>
+          </a>
+        </div>
+
+        <form method="GET" action="/admin/bible-exposition" class="mb-8 grid gap-4 rounded-3xl border border-gray-200 bg-white p-5 md:grid-cols-[1fr_220px_220px_auto]">
+          <input
+            type="search"
+            name="q"
+            value="<%= filters.q %>"
+            placeholder="Search title or reference..."
+            class="rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]"
+          />
+
+          <select name="book" class="rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]">
+            <option value="">All books</option>
+            <% bibleBooks.forEach((book) => { %>
+              <option value="<%= book.slug %>" <%= filters.book === book.slug ? "selected" : "" %>><%= book.name %></option>
+            <% }) %>
+          </select>
+
+          <select name="status" class="rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]">
+            <option value="">All statuses</option>
+            <option value="draft" <%= filters.status === "draft" ? "selected" : "" %>>Draft</option>
+            <option value="published" <%= filters.status === "published" ? "selected" : "" %>>Published</option>
+          </select>
+
+          <button type="submit" class="rounded-2xl bg-gray-950 px-5 py-3 font-bold text-white">Filter</button>
+        </form>
+
+        <% if (!expositions.length) { %>
+          <div class="rounded-3xl border border-gray-200 bg-white p-10 text-center">
+            <h2 class="text-2xl font-extrabold text-gray-950">No expositions found</h2>
+            <p class="mt-2 text-slate-600">Create the first entry or change the current filters.</p>
+          </div>
+        <% } else { %>
+          <div class="space-y-4">
+            <% expositions.forEach((item) => { %>
+              <div class="rounded-3xl border border-gray-200 bg-white p-6">
+                <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="rounded-full bg-purple-50 px-3 py-1 text-xs font-bold text-[#6B46C1]"><%= item.reference %></span>
+                      <span class="rounded-full px-3 py-1 text-xs font-bold <%= item.status === 'published' ? 'bg-green-50 text-green-700' : 'bg-amber-50 text-amber-700' %>">
+                        <%= item.status === "published" ? "Published" : "Draft" %>
+                      </span>
+                      <% if (item.transcriptReviewed) { %>
+                        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">Reviewed</span>
+                      <% } %>
+                    </div>
+
+                    <h2 class="mt-3 text-2xl font-extrabold text-gray-950"><%= item.title %></h2>
+
+                    <p class="mt-2 text-sm text-slate-500">
+                      <%= new Date(item.teachingDate).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) %>
+                      <% if (item.teacher) { %> · <%= item.teacher %><% } %>
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap gap-3">
+                    <% if (item.status === "published") { %>
+                      <a href="/bible-exposition/<%= item.slug %>" class="rounded-2xl border border-gray-200 px-4 py-2 font-semibold text-gray-700">
+                        View
+                      </a>
+                    <% } %>
+                    <a href="/admin/bible-exposition/<%= item._id %>/edit" class="rounded-2xl bg-[#6B46C1] px-4 py-2 font-semibold text-white">
+                      Edit
+                    </a>
+                    <form
+                      method="POST"
+                      action="/admin/bible-exposition/<%= item._id %>/delete"
+                      onsubmit="return confirm('Permanently delete this exposition?');"
+                    >
+                      <button type="submit" class="rounded-2xl border border-red-200 px-4 py-2 font-semibold text-red-600">
+                        Delete
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

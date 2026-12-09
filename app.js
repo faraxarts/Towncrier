@@ -19,6 +19,8 @@ const adminRoutes = require("./routes/adminRoutes");
 const authRoutes = require("./routes/authRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
+const bibleExpositionRoutes = require("./routes/bibleExpositionRoutes");
+const adminBibleExpositionRoutes = require("./routes/adminBibleExpositionRoutes");
 
 const AcademyEnrollment = require("./models/AcademyEnrollment");
 const Notification = require("./models/Notification");
@@ -184,8 +186,8 @@ if (isProduction && !process.env.SESSION_SECRET) {
 }
 
 // Middleware
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "2mb" }));
+app.use(express.urlencoded({ extended: true, limit: "2mb" }));
 app.use(express.static("public"));
 
 app.use(
@@ -467,6 +469,7 @@ app.get("/ministry-lead", (req, res) => {
 app.use("/academy", academyRoutes);
 app.use("/academy/:academySlug/documents", hubDocumentRoutes);
 app.use("/academy/:academySlug/manual-payment", manualPaymentRoutes);
+app.use("/bible-exposition", bibleExpositionRoutes);
 
 // Backend routes
 app.use("/auth", authRoutes);
@@ -480,6 +483,7 @@ app.use("/admin/events", adminEventRoutes);
 app.use("/admin/levels", adminLevelRoutes);
 app.use("/admin/level-access", adminLevelAccessRoutes);
 app.use("/admin/manual-payments", adminManualPaymentRoutes);
+app.use("/admin/bible-exposition", adminBibleExpositionRoutes);
 
 app.get("/sitemap.xml", async (req, res, next) => {
   try {

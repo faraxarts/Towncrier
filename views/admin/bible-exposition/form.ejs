@@ -1,0 +1,210 @@
+<%
+  const editing = mode === "edit";
+  const pageTitle = editing ? "Edit Bible Exposition" : "Add Bible Exposition";
+  const saveAction = editing
+    ? `/admin/bible-exposition/${exposition._id}/edit`
+    : "/admin/bible-exposition/new";
+
+  const successCode =
+    typeof success !== "undefined"
+      ? success
+      : (typeof query !== "undefined" && query ? query.success : "");
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= pageTitle %> | Admin</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="bg-[#f7f7f8] text-gray-900">
+  <div class="min-h-screen lg:grid lg:grid-cols-[280px_1fr]">
+    <%- include("../partials/admin-sidebar") %>
+
+    <main class="px-6 py-8 md:px-10 lg:px-12">
+      <div class="mx-auto max-w-5xl">
+        <div class="mb-8">
+          <a href="/admin/bible-exposition" class="font-semibold text-[#6B46C1]">← Bible Exposition</a>
+          <p class="mt-7 text-sm font-bold uppercase tracking-widest text-[#6B46C1]">Ministry Content</p>
+          <h1 class="mt-1 text-4xl font-extrabold text-gray-950"><%= pageTitle %></h1>
+          <p class="mt-3 text-lg text-slate-600">
+            Keep the raw transcript for reference, but publish only the reviewed exposition text.
+          </p>
+        </div>
+
+        <% if (typeof errors !== "undefined" && errors.length) { %>
+          <div class="mb-6 rounded-3xl border border-red-200 bg-red-50 p-6">
+            <p class="font-bold text-red-700">Please correct the following:</p>
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-red-700">
+              <% errors.forEach((error) => { %>
+                <li><%= error %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+
+        <% if (editing && success === "created") { %>
+          <div class="mb-6 rounded-2xl border border-green-200 bg-green-50 p-5 font-semibold text-green-700">
+            Exposition created successfully.
+          </div>
+        <% } %>
+
+        <% if (editing && success === "updated") { %>
+          <div class="mb-6 rounded-2xl border border-green-200 bg-green-50 p-5 font-semibold text-green-700">
+            Exposition updated successfully.
+          </div>
+        <% } %>
+
+        <form method="POST" action="<%= saveAction %>" class="space-y-7">
+          <section class="rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
+            <div class="mb-6">
+              <p class="text-sm font-bold uppercase tracking-widest text-[#6B46C1]">1. Scripture</p>
+              <h2 class="mt-1 text-2xl font-extrabold text-gray-950">Passage details</h2>
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-2">
+              <label class="block">
+                <span class="mb-2 block font-semibold text-gray-800">Bible Book</span>
+                <select name="book" required class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]">
+                  <% bibleBooks.forEach((book) => { %>
+                    <option value="<%= book.name %>" <%= formData.book === book.name ? "selected" : "" %>>
+                      <%= book.name %>
+                    </option>
+                  <% }) %>
+                </select>
+              </label>
+
+              <label class="block">
+                <span class="mb-2 block font-semibold text-gray-800">Chapter</span>
+                <input type="number" min="1" name="chapter" required value="<%= formData.chapter %>" class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]" />
+              </label>
+
+              <label class="block">
+                <span class="mb-2 block font-semibold text-gray-800">Verse From</span>
+                <input type="number" min="1" name="verseStart" required value="<%= formData.verseStart %>" class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]" />
+              </label>
+
+              <label class="block">
+                <span class="mb-2 block font-semibold text-gray-800">Verse To</span>
+                <input type="number" min="1" name="verseEnd" required value="<%= formData.verseEnd %>" class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]" />
+              </label>
+
+              <label class="block md:col-span-2">
+                <span class="mb-2 block font-semibold text-gray-800">Exposition Title</span>
+                <input type="text" name="title" maxlength="180" required value="<%= formData.title %>" class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]" />
+              </label>
+
+              <label class="block">
+                <span class="mb-2 block font-semibold text-gray-800">Teaching Date</span>
+                <input type="date" name="teachingDate" required value="<%= formData.teachingDate %>" class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]" />
+              </label>
+
+              <label class="block">
+                <span class="mb-2 block font-semibold text-gray-800">Teacher</span>
+                <input type="text" name="teacher" value="<%= formData.teacher %>" class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]" />
+              </label>
+            </div>
+          </section>
+
+          <section class="rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
+            <div class="mb-6">
+              <p class="text-sm font-bold uppercase tracking-widest text-[#6B46C1]">2. Source</p>
+              <h2 class="mt-1 text-2xl font-extrabold text-gray-950">Transcription record</h2>
+              <p class="mt-2 text-slate-600">
+                Paste the external AI transcription here after removing the opening prayer. This field is internal and is not shown to readers.
+              </p>
+            </div>
+
+            <textarea
+              name="rawTranscript"
+              rows="12"
+              class="w-full rounded-2xl border border-gray-300 px-4 py-4 leading-7 outline-none focus:border-[#6B46C1]"
+              placeholder="Paste the raw transcript from the point where the Scripture reading begins..."
+            ><%= formData.rawTranscript %></textarea>
+          </section>
+
+          <section class="rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
+            <div class="mb-6">
+              <p class="text-sm font-bold uppercase tracking-widest text-[#6B46C1]">3. Published Text</p>
+              <h2 class="mt-1 text-2xl font-extrabold text-gray-950">Reviewed exposition</h2>
+              <p class="mt-2 text-slate-600">
+                This is the text readers will see. Keep the teacher's meaning intact while improving punctuation, paragraphing, headings, and readability.
+              </p>
+            </div>
+
+            <label class="mb-5 block">
+              <span class="mb-2 block font-semibold text-gray-800">Short Summary</span>
+              <textarea name="summary" rows="3" maxlength="600" class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]"><%= formData.summary %></textarea>
+            </label>
+
+            <label class="block">
+              <span class="mb-2 block font-semibold text-gray-800">Exposition Text</span>
+              <textarea
+                name="expositionText"
+                rows="24"
+                class="w-full rounded-2xl border border-gray-300 px-4 py-4 leading-8 outline-none focus:border-[#6B46C1]"
+                placeholder="Paste the reviewed and formatted exposition here..."
+              ><%= formData.expositionText %></textarea>
+            </label>
+          </section>
+
+          <section class="rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
+            <div class="mb-6">
+              <p class="text-sm font-bold uppercase tracking-widest text-[#6B46C1]">4. Discoverability & Publication</p>
+              <h2 class="mt-1 text-2xl font-extrabold text-gray-950">Search and publishing controls</h2>
+            </div>
+
+            <label class="mb-5 block">
+              <span class="mb-2 block font-semibold text-gray-800">Keywords</span>
+              <input
+                type="text"
+                name="keywords"
+                value="<%= formData.keywords %>"
+                placeholder="grace, law, salvation, sanctification"
+                class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]"
+              />
+              <span class="mt-2 block text-sm text-slate-500">Separate keywords with commas.</span>
+            </label>
+
+            <div class="grid gap-4 md:grid-cols-2">
+              <label class="flex items-start gap-3 rounded-2xl border border-gray-200 p-4">
+                <input type="checkbox" name="transcriptReviewed" class="mt-1" <%= formData.transcriptReviewed ? "checked" : "" %> />
+                <span>
+                  <span class="block font-bold text-gray-950">Reviewed against source recording</span>
+                  <span class="mt-1 block text-sm leading-6 text-slate-500">Required before this exposition can be published.</span>
+                </span>
+              </label>
+
+              <label class="flex items-start gap-3 rounded-2xl border border-gray-200 p-4">
+                <input type="checkbox" name="isFeatured" class="mt-1" <%= formData.isFeatured ? "checked" : "" %> />
+                <span>
+                  <span class="block font-bold text-gray-950">Featured</span>
+                  <span class="mt-1 block text-sm leading-6 text-slate-500">Marks this exposition as important for future homepage placement.</span>
+                </span>
+              </label>
+            </div>
+
+            <label class="mt-5 block">
+              <span class="mb-2 block font-semibold text-gray-800">Status</span>
+              <select name="status" class="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none focus:border-[#6B46C1]">
+                <option value="draft" <%= formData.status === "draft" ? "selected" : "" %>>Save as Draft</option>
+                <option value="published" <%= formData.status === "published" ? "selected" : "" %>>Publish</option>
+              </select>
+            </label>
+          </section>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:justify-end">
+            <a href="/admin/bible-exposition" class="rounded-2xl border border-gray-300 bg-white px-6 py-3 text-center font-bold text-gray-700">
+              Cancel
+            </a>
+            <button type="submit" class="rounded-2xl bg-[#6B46C1] px-7 py-3 font-bold text-white">
+              <%= editing ? "Save Changes" : "Create Exposition" %>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

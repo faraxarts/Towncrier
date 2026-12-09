@@ -1,11 +1,17 @@
 <%
   const isConnectActive = ["/events", "/contact"].includes(currentPath);
 
-  const isMinistriesActive = [
-    "/ministries/dbw",
-    "/ministries/bootcamp",
-    "/ministries/arrows"
-  ].includes(currentPath);
+  const isBibleExpositionActive =
+    currentPath === "/bible-exposition" ||
+    currentPath.startsWith("/bible-exposition/");
+
+  const isMinistriesActive =
+    [
+      "/ministries/dbw",
+      "/ministries/bootcamp",
+      "/ministries/arrows"
+    ].includes(currentPath) ||
+    isBibleExpositionActive;
 
   const isLeadActive = [
     "/livingstone-akinadewo",
@@ -1274,6 +1280,18 @@ html[data-theme="dark"]
               Arrows in the Quiver
             </a>
 
+
+            <% if (isLoggedIn) { %>
+
+              <a
+                href="/bible-exposition"
+                class="block px-4 py-3 border-t border-gray-100 <%= isBibleExpositionActive ? 'is-active' : '' %>"
+              >
+                Bible Exposition
+              </a>
+
+            <% } %>
+
           </div>
         </div>
 
@@ -1649,6 +1667,18 @@ html[data-theme="dark"]
           >
             Arrows in the Quiver
           </a>
+
+
+          <% if (isLoggedIn) { %>
+
+            <a
+              href="/bible-exposition"
+              class="block px-6 py-3 border-t border-white/10 <%= isBibleExpositionActive ? 'is-active' : '' %>"
+            >
+              Bible Exposition
+            </a>
+
+          <% } %>
 
         </div>
 
