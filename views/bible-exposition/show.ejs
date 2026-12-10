@@ -7,32 +7,30 @@
   <meta name="description" content="<%= metaDescription %>" />
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/png" href="/images/tcem-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
-  <style>
-    .exposition-body {
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-    }
-  </style>
+  <link rel="stylesheet" href="/css/bible-exposition.css" />
 </head>
 <body class="bg-[#fafafa] text-gray-900">
   <%- include("../partials/header") %>
 
-  <main>
-    <section class="border-b border-gray-200 bg-white">
-      <div class="mx-auto max-w-4xl px-6 py-12 md:py-16">
-        <div class="flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-500">
-          <a href="/bible-exposition" class="text-[#6B46C1]">Bible Exposition</a>
+  <main class="be-page">
+    <section class="be-hero">
+      <div class="be-shell be-reading be-hero-inner">
+        <div class="be-meta be-breadcrumb">
+          <a href="/bible-exposition" class="be-link">Bible Exposition</a>
           <span>/</span>
-          <a href="/bible-exposition/books/<%= exposition.bookSlug %>" class="text-[#6B46C1]"><%= exposition.book %></a>
+          <a href="/bible-exposition/books/<%= exposition.bookSlug %>" class="be-link"><%= exposition.book %></a>
           <span>/</span>
-          <a href="/bible-exposition/books/<%= exposition.bookSlug %>/chapters/<%= exposition.chapter %>" class="text-[#6B46C1]">Chapter <%= exposition.chapter %></a>
+          <a href="/bible-exposition/books/<%= exposition.bookSlug %>/chapters/<%= exposition.chapter %>" class="be-link">Chapter <%= exposition.chapter %></a>
         </div>
 
-        <p class="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-[#6B46C1]"><%= exposition.reference %></p>
-        <h1 class="mt-3 text-4xl font-extrabold leading-tight text-gray-950 md:text-5xl"><%= exposition.title %></h1>
+        <p class="be-kicker"><%= exposition.reference %></p>
+        <h1 class="be-title"><%= exposition.title %></h1>
 
-        <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
+        <div class="be-meta be-breadcrumb">
           <span>
             <%= new Date(exposition.teachingDate).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) %>
           </span>
@@ -42,38 +40,38 @@
         </div>
 
         <% if (exposition.summary) { %>
-          <p class="mt-7 text-xl leading-8 text-slate-600"><%= exposition.summary %></p>
+          <p class="be-copy"><%= exposition.summary %></p>
         <% } %>
       </div>
     </section>
 
-    <article class="mx-auto max-w-4xl px-6 py-12 md:py-16">
-      <div class="mb-8 rounded-3xl border border-purple-100 bg-purple-50 p-6">
-        <p class="text-xs font-bold uppercase tracking-widest text-[#6B46C1]">Scripture Reference</p>
-        <p class="mt-2 text-2xl font-extrabold text-gray-950"><%= exposition.reference %></p>
+    <article class="be-shell be-reading be-content">
+      <div class="be-card be-reference-box">
+        <p class="be-reference">Scripture Reference</p>
+        <p class="be-card-title"><%= exposition.reference %></p>
       </div>
 
-      <p class="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-[#6B46C1]">Exposition</p>
-      <div class="exposition-body text-[1.08rem] leading-8 text-gray-800 md:text-lg">
+      <p class="be-kicker">Exposition</p>
+      <div class="be-prose">
         <%= exposition.expositionText %>
       </div>
 
-      <div class="mt-14 grid gap-4 border-t border-gray-200 pt-8 sm:grid-cols-2">
+      <div class="be-navigation">
         <% if (previous) { %>
-          <a href="/bible-exposition/<%= previous.slug %>" class="rounded-3xl border border-gray-200 bg-white p-5 transition hover:border-[#6B46C1]">
-            <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Previous</p>
-            <p class="mt-2 font-bold text-[#6B46C1]"><%= previous.reference %></p>
-            <p class="mt-1 font-semibold text-gray-950"><%= previous.title %></p>
+          <a href="/bible-exposition/<%= previous.slug %>" class="be-card">
+            <p class="be-reference">Previous</p>
+            <p class="be-link"><%= previous.reference %></p>
+            <p class="be-card-title"><%= previous.title %></p>
           </a>
         <% } else { %>
           <div></div>
         <% } %>
 
         <% if (nextItem) { %>
-          <a href="/bible-exposition/<%= nextItem.slug %>" class="rounded-3xl border border-gray-200 bg-white p-5 text-left transition hover:border-[#6B46C1] sm:text-right">
-            <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Next</p>
-            <p class="mt-2 font-bold text-[#6B46C1]"><%= nextItem.reference %></p>
-            <p class="mt-1 font-semibold text-gray-950"><%= nextItem.title %></p>
+          <a href="/bible-exposition/<%= nextItem.slug %>" class="be-card be-next">
+            <p class="be-reference">Next</p>
+            <p class="be-link"><%= nextItem.reference %></p>
+            <p class="be-card-title"><%= nextItem.title %></p>
           </a>
         <% } %>
       </div>

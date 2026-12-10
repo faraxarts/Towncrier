@@ -1,0 +1,94 @@
+/* Bible Exposition only. Uses the existing TCEM theme toggle. */
+.be-page {
+  --be-bg: #f7f7f8;
+  --be-panel: #fff;
+  --be-hero: #fff;
+  --be-heading: #171722;
+  --be-text: #475569;
+  --be-muted: #64748b;
+  --be-border: #e2e2e9;
+  --be-accent: #6b46c1;
+  --be-gold: #92632e;
+  --be-button: #6b46c1;
+  --be-reference-bg: #f4f0fb;
+  background: var(--be-bg);
+  color: var(--be-text);
+  font-family: 'Inter', sans-serif;
+  min-height: 65vh;
+  line-height: 1.65;
+}
+html[data-theme="dark"] .be-page {
+  --be-bg: var(--tcem-dark-bg, #0f0f18);
+  --be-panel: var(--tcem-dark-card, #1a1a23);
+  --be-hero: var(--tcem-dark-bg-secondary, #12121c);
+  --be-heading: var(--tcem-dark-heading, #f8f7fb);
+  --be-text: var(--tcem-dark-text, #d7d4df);
+  --be-muted: var(--tcem-dark-muted, #a9a5b4);
+  --be-border: var(--tcem-dark-border-strong, rgba(255,255,255,.12));
+  --be-accent: var(--tcem-dark-purple-soft, #a78bfa);
+  --be-gold: var(--tcem-dark-gold, #d6a84b);
+  --be-button: #6d3ed0;
+  --be-reference-bg: #20202a;
+}
+.be-page .be-shell { width: 100%; max-width: 1280px; margin: 0 auto; padding-inline: 24px; }
+.be-page .be-hero { background: var(--be-hero); border-bottom: 1px solid var(--be-border); }
+.be-page .be-hero-inner { padding-block: 44px 40px; }
+.be-page .be-content { padding-block: 36px 48px; }
+.be-page .be-title, .be-page .be-section-title, .be-page .be-card-title, .be-page .be-feature-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--be-heading); font-weight: 700; letter-spacing: -.018em;
+  line-height: 1.12; overflow-wrap: anywhere;
+}
+.be-page .be-title { font-size: clamp(2.5rem, 4.4vw, 4rem); max-width: 780px; margin: 8px 0 12px; }
+.be-page .be-section-title { font-size: clamp(1.8rem, 2.6vw, 2.3rem); margin-top: 3px; }
+.be-page .be-card-title { font-size: 1.55rem; margin: 5px 0 6px; }
+.be-page .be-feature-title { font-size: clamp(1.8rem, 2.8vw, 2.35rem); margin: 7px 0 10px; }
+.be-page .be-kicker, .be-page .be-reference { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; line-height: 1.5; }
+.be-page .be-kicker { color: var(--be-gold); }
+.be-page .be-reference { color: var(--be-accent); }
+.be-page .be-copy { font-size: .95rem; line-height: 1.75; color: var(--be-text); overflow-wrap: anywhere; }
+.be-page .be-hero .be-copy { font-size: 1rem; max-width: 720px; }
+.be-page .be-meta { font-size: .82rem; color: var(--be-muted); margin-top: 10px; }
+.be-page .be-link { font-size: .9rem; font-weight: 600; color: var(--be-accent); text-decoration: none; }
+.be-page a.be-link:hover { text-decoration: underline; }
+.be-page .be-search { display: flex; gap: 10px; max-width: 720px; margin-top: 22px; }
+.be-page .be-input { min-width: 0; flex: 1; border: 1px solid var(--be-border); border-radius: 9px; background: var(--be-panel); color: var(--be-heading); padding: 11px 15px; font-size: .9rem; }
+.be-page .be-input::placeholder { color: var(--be-muted); opacity: 1; }
+.be-page .be-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--be-button); color: #fff; border-radius: 9px; padding: 11px 19px; font-size: .88rem; font-weight: 600; line-height: 1.5; cursor: pointer; transition: filter .18s; }
+.be-page .be-button:hover { filter: brightness(1.12); }
+.be-page :is(a,button,input):focus-visible { outline: 2px solid var(--be-accent); outline-offset: 3px; }
+.be-page .be-section { margin-bottom: 32px; }
+.be-page .be-section-heading, .be-page .be-heading-row { margin-bottom: 14px; }
+.be-page .be-heading-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.be-page .be-card { display: block; min-width: 0; padding: 19px 22px; border: 1px solid var(--be-border); border-radius: 13px; background: var(--be-panel); text-decoration: none; color: var(--be-text); transition: border-color .18s, transform .18s; }
+.be-page a.be-card:hover { border-color: var(--be-accent); transform: translateY(-2px); }
+.be-page .be-featured { max-width: 760px; margin-top: 12px; padding: 24px; }
+.be-page .be-featured .be-button { margin-top: 16px; border-radius: 999px; }
+.be-page .be-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.be-page .be-list, .be-page .be-stack { display: grid; gap: 16px; }
+.be-page .be-stack { gap: 32px; }
+.be-page .be-preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.be-page .be-read { display: inline-block; margin-top: 10px; }
+.be-page .be-hero-inner > .be-link, .be-page .be-section-heading > .be-link { display: inline-block; margin-bottom: 20px; }
+.be-page .be-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.be-page .be-breadcrumb:first-child { margin: 0 0 24px; }
+.be-page .be-reading { max-width: 920px; }
+.be-page .be-reading .be-title { max-width: none; }
+.be-page .be-reading .be-copy { margin-top: 18px; }
+.be-page .be-reference-box { background: var(--be-reference-bg); margin-bottom: 28px; }
+.be-page .be-prose { color: var(--be-text); font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.9; white-space: pre-line; overflow-wrap: anywhere; margin-top: 12px; }
+.be-page .be-navigation { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; border-top: 1px solid var(--be-border); padding-top: 24px; margin-top: 38px; }
+.be-page .be-next { text-align: right; }
+@media (min-width: 768px) { .be-page .be-shell { padding-inline: 40px; } }
+@media (max-width: 900px) { .be-page .be-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) {
+  .be-page .be-shell { padding-inline: 20px; }
+  .be-page .be-hero-inner { padding-block: 30px; }
+  .be-page .be-content { padding-block: 28px 36px; }
+  .be-page .be-grid, .be-page .be-navigation { grid-template-columns: minmax(0,1fr); }
+  .be-page .be-navigation > div:empty { display: none; }
+  .be-page .be-next { text-align: left; }
+  .be-page .be-search { flex-direction: column; }
+  .be-page .be-card { padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .be-page * { transition: none !important; } .be-page a.be-card:hover { transform: none; } }
