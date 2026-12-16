@@ -21,6 +21,7 @@ const messageRoutes = require("./routes/messageRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const bibleExpositionRoutes = require("./routes/bibleExpositionRoutes");
 const adminBibleExpositionRoutes = require("./routes/adminBibleExpositionRoutes");
+const adminBookstoreRoutes = require("./routes/adminBookstoreRoutes");
 
 const AcademyEnrollment = require("./models/AcademyEnrollment");
 const Notification = require("./models/Notification");
@@ -484,6 +485,7 @@ app.use("/admin/levels", adminLevelRoutes);
 app.use("/admin/level-access", adminLevelAccessRoutes);
 app.use("/admin/manual-payments", adminManualPaymentRoutes);
 app.use("/admin/bible-exposition", adminBibleExpositionRoutes);
+app.use("/admin/bookstore", adminBookstoreRoutes);
 
 app.get("/sitemap.xml", async (req, res, next) => {
   try {

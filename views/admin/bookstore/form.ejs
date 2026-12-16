@@ -1,0 +1,432 @@
+<%
+  const editing = mode === "edit";
+
+  const pageTitle = editing
+    ? "Edit Book"
+    : "Add New Book";
+
+  const saveAction = editing
+    ? `/admin/bookstore/${book._id}/edit`
+    : "/admin/bookstore/new";
+%>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title><%= pageTitle %> | Admin</title>
+
+  <link rel="stylesheet" href="/css/style.css" />
+
+</head>
+
+<body class="bg-[#f7f7f8] text-gray-900">
+
+  <div class="min-h-screen lg:grid lg:grid-cols-[280px_1fr]">
+
+    <%- include("../partials/admin-sidebar") %>
+
+    <main class="px-6 py-8 md:px-10 lg:px-12">
+
+      <div class="mx-auto max-w-5xl">
+
+        <div class="mb-8">
+
+          <a
+            href="/admin/bookstore"
+            class="font-semibold text-[#6B46C1]"
+          >
+            ← Back to Bookstore
+          </a>
+
+          <p class="mt-7 text-sm font-bold uppercase tracking-widest text-[#6B46C1]">
+            Ministry Publications
+          </p>
+
+          <h1 class="mt-1 text-4xl font-extrabold text-gray-950">
+            <%= pageTitle %>
+          </h1>
+
+          <p class="mt-3 text-slate-600">
+            Configure the publication details, selling price and protected digital content.
+          </p>
+
+        </div>
+
+        <% if (errors.length) { %>
+
+          <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-5">
+
+            <p class="font-bold text-red-700">
+              Please correct the following:
+            </p>
+
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-red-700">
+
+              <% errors.forEach(error => { %>
+                <li><%= error %></li>
+              <% }) %>
+
+            </ul>
+
+          </div>
+
+        <% } %>
+
+        <% if (["created", "updated"].includes(success)) { %>
+
+          <div class="mb-6 rounded-2xl border border-green-200 bg-green-50 p-5 font-semibold text-green-700">
+
+            Book <%= success %> successfully.
+
+          </div>
+
+        <% } %>
+
+        <form
+          method="POST"
+          action="<%= saveAction %>"
+          enctype="multipart/form-data"
+          class="space-y-7"
+        >
+
+          <section class="rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
+
+            <p class="text-sm font-bold uppercase tracking-widest text-[#6B46C1]">
+              1. Publication Information
+            </p>
+
+            <h2 class="mb-6 mt-1 text-2xl font-extrabold">
+              Book details
+            </h2>
+
+            <div class="grid gap-5 md:grid-cols-2">
+
+              <label class="block md:col-span-2">
+
+                <span class="mb-2 block font-semibold">
+                  Book Title
+                </span>
+
+                <input
+                  type="text"
+                  name="title"
+                  required
+                  maxlength="200"
+                  value="<%= formData.title %>"
+                  placeholder="Enter book title"
+                  class="w-full rounded-2xl border border-gray-300 px-4 py-3"
+                />
+
+              </label>
+
+              <label class="block">
+
+                <span class="mb-2 block font-semibold">
+                  Author
+                </span>
+
+                <input
+                  type="text"
+                  name="author"
+                  required
+                  maxlength="200"
+                  value="<%= formData.author %>"
+                  class="w-full rounded-2xl border border-gray-300 px-4 py-3"
+                />
+
+              </label>
+
+              <label class="block">
+
+                <span class="mb-2 block font-semibold">
+                  Category
+                </span>
+
+                <input
+                  type="text"
+                  name="category"
+                  maxlength="100"
+                  value="<%= formData.category %>"
+                  class="w-full rounded-2xl border border-gray-300 px-4 py-3"
+                />
+
+              </label>
+
+              <label class="block md:col-span-2">
+
+                <span class="mb-2 block font-semibold">
+                  Book Description
+                </span>
+
+                <textarea
+                  name="description"
+                  rows="7"
+                  maxlength="20000"
+                  required
+                  placeholder="Describe the book for prospective buyers..."
+                  class="w-full rounded-2xl border border-gray-300 px-4 py-3"
+                ><%= formData.description %></textarea>
+
+              </label>
+
+              <label class="block">
+
+                <span class="mb-2 block font-semibold">
+                  Number of Pages
+                </span>
+
+                <input
+                  type="number"
+                  name="pageCount"
+                  min="1"
+                  step="1"
+                  value="<%= formData.pageCount %>"
+                  class="w-full rounded-2xl border border-gray-300 px-4 py-3"
+                />
+
+              </label>
+
+            </div>
+
+          </section>
+
+          <section class="rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
+
+            <p class="text-sm font-bold uppercase tracking-widest text-[#6B46C1]">
+              2. Pricing
+            </p>
+
+            <h2 class="mb-6 mt-1 text-2xl font-extrabold">
+              Selling price
+            </h2>
+
+            <label class="block">
+
+              <span class="mb-2 block font-semibold">
+                Price in Naira (₦)
+              </span>
+
+              <input
+                type="number"
+                name="price"
+                min="0.01"
+                step="0.01"
+                required
+                value="<%= formData.price %>"
+                class="w-full rounded-2xl border border-gray-300 px-4 py-3"
+              />
+
+            </label>
+
+            <p class="mt-3 text-sm text-slate-500">
+              One-time payment for permanent online reading access.
+              The dollar equivalent will be handled by the storefront.
+            </p>
+
+          </section>
+
+          <section class="rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
+
+            <p class="text-sm font-bold uppercase tracking-widest text-[#6B46C1]">
+              3. Digital Assets
+            </p>
+
+            <h2 class="mb-6 mt-1 text-2xl font-extrabold">
+              Cover and publication
+            </h2>
+
+            <div class="space-y-7">
+
+              <div>
+
+                <label class="mb-2 block font-semibold">
+                  Book Cover
+                </label>
+
+                <% if (editing && book.cover && book.cover.url) { %>
+
+                  <img
+                    src="<%= book.cover.url %>"
+                    alt="Current book cover"
+                    class="mb-4 rounded-lg border border-gray-200"
+                    style="width:130px;max-height:200px;object-fit:contain;"
+                  />
+
+                <% } %>
+
+                <input
+                  type="file"
+                  name="cover"
+                  accept="image/jpeg,image/png,image/webp"
+                  class="w-full rounded-2xl border border-gray-300 p-4"
+                />
+
+                <p class="mt-2 text-sm text-slate-500">
+                  JPG, PNG or WebP. Maximum 5 MB.
+                </p>
+
+                <% if (editing && book.cover && book.cover.publicId) { %>
+
+                  <p class="mt-2 text-sm text-slate-600">
+                    Leave empty to retain the existing cover.
+                  </p>
+
+                <% } %>
+
+              </div>
+
+              <div>
+
+                <label class="mb-2 block font-semibold">
+                  Protected PDF Publication
+                </label>
+
+                <% if (editing && book.pdf && book.pdf.publicId) { %>
+
+                  <div class="mb-4 rounded-xl border border-green-200 bg-green-50 p-4">
+
+                    <p class="font-semibold text-green-700">
+                      PDF uploaded
+                    </p>
+
+                    <p class="mt-1 text-sm text-slate-600">
+                      <%= book.pdf.originalName || "Existing publication" %>
+                    </p>
+
+                  </div>
+
+                <% } %>
+
+                <input
+                  type="file"
+                  name="pdf"
+                  accept="application/pdf"
+                  class="w-full rounded-2xl border border-gray-300 p-4"
+                />
+
+                <p class="mt-2 text-sm text-slate-500">
+                  PDF only. Maximum 10 MB.
+                </p>
+
+                <% if (editing && book.pdf && book.pdf.publicId) { %>
+
+                  <p class="mt-2 text-sm text-slate-600">
+                    Leave empty to retain the existing publication.
+                  </p>
+
+                <% } %>
+
+              </div>
+
+            </div>
+
+            <div class="mt-6 rounded-2xl bg-purple-50 p-4">
+
+              <p class="font-semibold text-[#6B46C1]">
+                Protected publication
+              </p>
+
+              <p class="mt-2 text-sm text-slate-600">
+                The original PDF is stored using authenticated delivery.
+                Reading access will be restricted to authorised users.
+              </p>
+
+            </div>
+
+          </section>
+
+          <section class="rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
+
+            <p class="text-sm font-bold uppercase tracking-widest text-[#6B46C1]">
+              4. Publication Status
+            </p>
+
+            <h2 class="mb-6 mt-1 text-2xl font-extrabold">
+              Availability
+            </h2>
+
+            <div class="space-y-4">
+
+              <% [
+                {
+                  value: "draft",
+                  label: "Draft",
+                  description: "Save privately without listing the book for sale."
+                },
+                {
+                  value: "published",
+                  label: "Published",
+                  description: "Make the book available in the public bookstore."
+                },
+                {
+                  value: "archived",
+                  label: "Archived",
+                  description: "Remove from sale while retaining existing buyer access."
+                }
+              ].forEach(option => { %>
+
+                <label class="flex items-start gap-3 rounded-2xl border border-gray-200 p-4">
+
+                  <input
+                    type="radio"
+                    name="status"
+                    value="<%= option.value %>"
+                    <%= formData.status === option.value ? "checked" : "" %>
+                    required
+                    class="mt-1"
+                  />
+
+                  <div>
+
+                    <span class="block font-bold">
+                      <%= option.label %>
+                    </span>
+
+                    <span class="mt-1 block text-sm text-slate-600">
+                      <%= option.description %>
+                    </span>
+
+                  </div>
+
+                </label>
+
+              <% }) %>
+
+            </div>
+
+          </section>
+
+          <div class="flex flex-wrap items-center justify-end gap-3">
+
+            <a
+              href="/admin/bookstore"
+              class="rounded-2xl border border-gray-300 px-6 py-3 font-semibold"
+            >
+              Cancel
+            </a>
+
+            <button
+              type="submit"
+              class="rounded-2xl bg-[#6B46C1] px-7 py-3 font-bold text-white"
+            >
+              <%= editing ? "Save Changes" : "Create Book" %>
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>

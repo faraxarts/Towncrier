@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Bookstore | Admin</title>
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body class="bg-[#f7f7f8] text-gray-900">
+
+  <div class="min-h-screen lg:grid lg:grid-cols-[280px_1fr]">
+
+    <%- include("../partials/admin-sidebar") %>
+
+    <main class="px-6 py-8 md:px-10 lg:px-12">
+
+      <div class="mx-auto max-w-7xl">
+
+        <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+
+          <div>
+            <p class="mb-2 text-sm font-bold uppercase tracking-widest text-[#6B46C1]">
+              Ministry Publications
+            </p>
+
+            <h1 class="mb-2 text-4xl font-extrabold text-gray-950">
+              Bookstore
+            </h1>
+
+            <p class="text-slate-600">
+              Manage digital publications, prices and availability.
+            </p>
+          </div>
+
+          <a
+            href="/admin/bookstore/new"
+            class="inline-flex items-center justify-center rounded-2xl bg-[#6B46C1] px-6 py-3 font-bold text-white"
+          >
+            Add New Book
+          </a>
+
+        </div>
+
+        <% if (success === "archived") { %>
+          <div class="mb-6 rounded-2xl border border-green-200 bg-green-50 p-5 text-green-700">
+            Book archived successfully.
+          </div>
+        <% } %>
+
+        <div class="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+
+          <% [
+            { label: "All Books", value: counts.total, query: "" },
+            { label: "Drafts", value: counts.drafts, query: "?status=draft" },
+            { label: "Published", value: counts.published, query: "?status=published" },
+            { label: "Archived", value: counts.archived, query: "?status=archived" }
+          ].forEach(item => { %>
+
+            <a
+              href="/admin/bookstore<%= item.query %>"
+              class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+            >
+              <p class="text-sm font-semibold text-slate-500">
+                <%= item.label %>
+              </p>
+
+              <p class="mt-2 text-3xl font-extrabold text-gray-950">
+                <%= item.value %>
+              </p>
+            </a>
+
+          <% }) %>
+
+        </div>
+
+        <% if (!books.length) { %>
+
+          <div class="rounded-3xl border border-gray-200 bg-white p-10 text-center">
+
+            <h2 class="text-2xl font-bold">
+              No books found
+            </h2>
+
+            <p class="mt-3 text-slate-600">
+              Add your first publication to the TCEM Bookstore.
+            </p>
+
+            <a
+              href="/admin/bookstore/new"
+              class="mt-6 inline-flex rounded-2xl bg-[#6B46C1] px-6 py-3 font-bold text-white"
+            >
+              Add New Book
+            </a>
+
+          </div>
+
+        <% } else { %>
+
+          <div class="space-y-4">
+
+            <% books.forEach(book => { %>
+
+              <article class="rounded-2xl border border-gray-200 bg-white p-5">
+
+                <div class="flex flex-col gap-5 md:flex-row">
+
+                  <div class="shrink-0">
+
+                    <% if (book.cover && book.cover.url) { %>
+
+                      <img
+                        src="<%= book.cover.url %>"
+                        alt="<%= book.title %>"
+                        class="rounded-lg border border-gray-200"
+                        style="width:100px;height:145px;object-fit:contain;"
+                      />
+
+                    <% } else { %>
+
+                      <div
+                        class="flex items-center justify-center rounded-lg bg-gray-100 text-sm text-slate-500"
+                        style="width:100px;height:145px;"
+                      >
+                        No cover
+                      </div>
+
+                    <% } %>
+
+                  </div>
+
+                  <div class="min-w-0 flex-1">
+
+                    <div class="mb-2 flex flex-wrap items-center gap-2">
+
+                      <span class="rounded-full bg-purple-50 px-3 py-1 text-xs font-bold text-[#6B46C1]">
+                        <%= book.category %>
+                      </span>
+
+                      <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold capitalize">
+                        <%= book.status %>
+                      </span>
+
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-gray-950">
+                      <%= book.title %>
+                    </h2>
+
+                    <p class="mt-1 text-slate-600">
+                      By <%= book.author %>
+                    </p>
+
+                    <p class="mt-3 font-bold text-[#6B46C1]">
+                      <%= new Intl.NumberFormat("en-NG", {
+                        style: "currency",
+                        currency: "NGN"
+                      }).format(book.price / 100) %>
+                    </p>
+
+                    <p class="mt-2 text-sm text-slate-500">
+                      PDF
+                      <% if (book.pageCount) { %>
+                        · <%= book.pageCount %> pages
+                      <% } %>
+                    </p>
+
+                  </div>
+
+                  <div class="flex flex-wrap items-start gap-3">
+
+                    <a
+                      href="/admin/bookstore/<%= book._id %>/edit"
+                      class="rounded-xl border border-gray-300 px-5 py-3 font-semibold"
+                    >
+                      Edit Book
+                    </a>
+
+                    <% if (book.status !== "archived") { %>
+
+                      <form
+                        method="POST"
+                        action="/admin/bookstore/<%= book._id %>/archive"
+                        onsubmit="return confirm('Archive this publication?');"
+                      >
+
+                        <button
+                          type="submit"
+                          class="rounded-xl border border-red-200 px-5 py-3 font-semibold text-red-700"
+                        >
+                          Archive
+                        </button>
+
+                      </form>
+
+                    <% } %>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            <% }) %>
+
+          </div>
+
+        <% } %>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

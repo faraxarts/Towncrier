@@ -35,6 +35,7 @@ function uploadBuffer(
     folder,
     resourceType = "image",
     originalFilename = "",
+    deliveryType = "upload",
   } = {}
 ) {
   assertCloudinaryConfigured();
@@ -45,9 +46,16 @@ function uploadBuffer(
     );
   }
 
+  if (!["upload", "authenticated"].includes(deliveryType)) {
+    return Promise.reject(
+      new Error("Invalid Cloudinary delivery type.")
+    );
+  }
+
   return new Promise((resolve, reject) => {
     const uploadOptions = {
       resource_type: resourceType,
+      type: deliveryType,
       folder,
       use_filename: false,
       unique_filename: true,
@@ -71,10 +79,17 @@ function uploadBuffer(
           );
         }
 
+        if (result.type !== deliveryType) {
+          return reject(
+            new Error("Unexpected Cloudinary delivery type.")
+          );
+        }
+
         resolve({
           url: result.secure_url,
           publicId: result.public_id,
           resourceType: result.resource_type,
+          deliveryType: result.type,
           format: result.format || "",
           bytes: result.bytes || 0,
         });
@@ -87,7 +102,8 @@ function uploadBuffer(
 
 async function deleteAsset(
   publicId,
-  resourceType = "image"
+  resourceType = "image",
+  deliveryType = "upload"
 ) {
   assertCloudinaryConfigured();
 
@@ -97,6 +113,7 @@ async function deleteAsset(
 
   return cloudinary.uploader.destroy(publicId, {
     resource_type: resourceType,
+    type: deliveryType,
     invalidate: true,
   });
 }
