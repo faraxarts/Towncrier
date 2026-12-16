@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Bookstore | Town Crier Evangelical Ministries</title>
+
+  <meta name="description" content="<%= metaDescription %>" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/bookstore.css" />
+</head>
+
+<body>
+
+  <%- include("../partials/header") %>
+
+  <main class="bs-page">
+
+    <section class="bs-hero">
+
+      <div class="bs-shell">
+
+        <p class="bs-kicker">Town Crier Publications</p>
+
+        <h1 class="bs-title">
+          Resources for your spiritual journey.
+        </h1>
+
+        <p class="bs-intro">
+          Explore faith-centred publications designed to encourage
+          spiritual growth, deepen understanding and support
+          practical Christian living.
+        </p>
+
+        <div class="bs-hero-actions">
+
+          <form
+            action="/bookstore"
+            method="GET"
+            class="bs-search"
+          >
+
+            <input
+              type="search"
+              name="q"
+              value="<%= query %>"
+              placeholder="Search books, authors or categories..."
+              aria-label="Search publications"
+            />
+
+            <button class="bs-button" type="submit">
+              Search
+            </button>
+
+          </form>
+
+          <a href="/bookstore/library" class="bs-button bs-outline">
+            My Library
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="bs-shell bs-section">
+
+      <div class="bs-section-heading">
+
+        <div>
+          <p class="bs-kicker">Digital Bookstore</p>
+
+          <h2 class="bs-heading">
+            <%= query ? "Search results" : "Explore our publications" %>
+          </h2>
+        </div>
+
+        <span class="bs-muted">
+          <%= books.length %>
+          <%= books.length === 1 ? "publication" : "publications" %>
+        </span>
+
+      </div>
+
+      <% if (query) { %>
+
+        <p class="bs-search-result">
+          Results for "<%= query %>"
+          <a href="/bookstore">Clear search</a>
+        </p>
+
+      <% } %>
+
+      <% if (!books.length) { %>
+
+        <div class="bs-empty">
+          <h2>No publications found</h2>
+
+          <p>
+            <%= query
+              ? "Try searching with a different keyword."
+              : "Our publications will be available here soon." %>
+          </p>
+        </div>
+
+      <% } else { %>
+
+        <div class="bs-grid">
+
+          <% books.forEach(book => { %>
+
+            <article class="bs-card">
+
+              <a
+                href="/bookstore/book/<%= book.slug %>"
+                class="bs-cover"
+              >
+
+                <% if (book.cover?.url) { %>
+
+                  <img
+                    src="<%= book.cover.url %>"
+                    alt="<%= book.title %>"
+                    loading="lazy"
+                  />
+
+                <% } else { %>
+
+                  <span><%= book.title %></span>
+
+                <% } %>
+
+              </a>
+
+              <div class="bs-card-content">
+
+                <p class="bs-kicker"><%= book.category %></p>
+
+                <h3 class="bs-book-title">
+                  <a href="/bookstore/book/<%= book.slug %>">
+                    <%= book.title %>
+                  </a>
+                </h3>
+
+                <p class="bs-muted">
+                  By <%= book.author %>
+                </p>
+
+                <p class="bs-card-description">
+                  <%= book.description %>
+                </p>
+
+                <div class="bs-meta">
+
+                  <span>Digital book</span>
+
+                  <% if (book.pageCount) { %>
+                    <span><%= book.pageCount %> pages</span>
+                  <% } %>
+
+                </div>
+
+                <div class="bs-price">
+
+                  <strong><%= book.formattedPrice %></strong>
+
+                  <% if (book.dollarEquivalent) { %>
+                    <small>Approx. <%= book.dollarEquivalent %> USD</small>
+                  <% } %>
+
+                </div>
+
+                <a
+                  href="<%= book.owned
+                    ? '/bookstore/library'
+                    : '/bookstore/book/' + book.slug %>"
+                  class="bs-button"
+                >
+                  <%= book.owned ? "In My Library" : "View Book" %>
+                </a>
+
+              </div>
+
+            </article>
+
+          <% }) %>
+
+        </div>
+
+      <% } %>
+
+    </section>
+
+  </main>
+
+  <%- include("../partials/footer") %>
+
+</body>
+</html>

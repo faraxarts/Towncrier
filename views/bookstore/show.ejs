@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title><%= book.title %> | TCEM Bookstore</title>
+
+  <meta name="description" content="<%= metaDescription %>" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/bookstore.css" />
+
+</head>
+
+<body>
+
+  <%- include("../partials/header") %>
+
+  <main class="bs-page">
+
+    <div class="bs-shell bs-section">
+
+      <a href="/bookstore" class="bs-back">
+        &larr; Back to Bookstore
+      </a>
+
+      <div class="bs-detail">
+
+        <div class="bs-detail-cover">
+
+          <% if (book.cover?.url) { %>
+
+            <img
+              src="<%= book.cover.url %>"
+              alt="<%= book.title %>"
+            />
+
+          <% } else { %>
+
+            <h2><%= book.title %></h2>
+
+          <% } %>
+
+        </div>
+
+        <div class="bs-detail-content">
+
+          <p class="bs-kicker"><%= book.category %></p>
+
+          <h1 class="bs-title"><%= book.title %></h1>
+
+          <p class="bs-author">By <%= book.author %></p>
+
+          <div class="bs-meta">
+
+            <span>E-book</span>
+
+            <% if (book.pageCount) { %>
+              <span><%= book.pageCount %> pages</span>
+            <% } %>
+
+            <span>Online reading</span>
+
+          </div>
+
+          <div class="bs-purchase-panel">
+
+            <div class="bs-price">
+
+              <strong><%= book.formattedPrice %></strong>
+
+              <% if (book.dollarEquivalent) { %>
+                <small>Approx. <%= book.dollarEquivalent %> USD</small>
+              <% } %>
+
+            </div>
+
+            <p class="bs-muted">
+              One-time payment. Permanent reading access.
+            </p>
+
+            <% if (book.owned) { %>
+
+              <a href="/bookstore/library" class="bs-button">
+                Open My Library
+              </a>
+
+            <% } else { %>
+
+              <button
+                class="bs-button"
+                type="button"
+                disabled
+              >
+                Purchases Opening Soon
+              </button>
+
+            <% } %>
+
+            <div class="bs-benefits">
+
+              <p>✓ Permanent access after verified purchase</p>
+              <p>✓ Read directly on the TCEM website</p>
+              <p>✓ Access from your phone, tablet or computer</p>
+
+            </div>
+
+          </div>
+
+          <section class="bs-about">
+
+            <h2 class="bs-heading">About this book</h2>
+
+            <p class="bs-description">
+              <%= book.description %>
+            </p>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <%- include("../partials/footer") %>
+
+</body>
+</html>

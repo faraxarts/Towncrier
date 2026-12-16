@@ -20,6 +20,7 @@ const authRoutes = require("./routes/authRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const bibleExpositionRoutes = require("./routes/bibleExpositionRoutes");
+const bookstoreRoutes = require("./routes/bookstoreRoutes");
 const adminBibleExpositionRoutes = require("./routes/adminBibleExpositionRoutes");
 const adminBookstoreRoutes = require("./routes/adminBookstoreRoutes");
 
@@ -471,6 +472,8 @@ app.use("/academy", academyRoutes);
 app.use("/academy/:academySlug/documents", hubDocumentRoutes);
 app.use("/academy/:academySlug/manual-payment", manualPaymentRoutes);
 app.use("/bible-exposition", bibleExpositionRoutes);
+app.use("/bookstore", bookstoreRoutes);
+
 
 // Backend routes
 app.use("/auth", authRoutes);

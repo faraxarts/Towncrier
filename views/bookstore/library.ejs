@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+
+  <title>My Library | TCEM Bookstore</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/bookstore.css" />
+
+</head>
+
+<body>
+
+  <%- include("../partials/header") %>
+
+  <main class="bs-page">
+
+    <section class="bs-hero">
+
+      <div class="bs-shell">
+
+        <p class="bs-kicker">Your Digital Collection</p>
+
+        <h1 class="bs-title">My Library</h1>
+
+        <p class="bs-intro">
+          Access your purchased publications and continue
+          your spiritual journey at your own pace.
+        </p>
+
+        <a href="/bookstore" class="bs-button bs-outline">
+          Explore Bookstore
+        </a>
+
+      </div>
+
+    </section>
+
+    <section class="bs-shell bs-section">
+
+      <div class="bs-section-heading">
+
+        <h2 class="bs-heading">Your books</h2>
+
+        <span class="bs-muted">
+          <%= books.length %> books
+        </span>
+
+      </div>
+
+      <% if (!books.length) { %>
+
+        <div class="bs-empty">
+
+          <h2>Your library is empty</h2>
+
+          <p>
+            Publications you purchase will appear here
+            once your payment has been verified.
+          </p>
+
+          <a href="/bookstore" class="bs-button">
+            Browse Publications
+          </a>
+
+        </div>
+
+      <% } else { %>
+
+        <div class="bs-grid">
+
+          <% books.forEach(book => { %>
+
+            <article class="bs-card">
+
+              <div class="bs-cover">
+
+                <% if (book.cover?.url) { %>
+
+                  <img
+                    src="<%= book.cover.url %>"
+                    alt="<%= book.title %>"
+                  />
+
+                <% } else { %>
+
+                  <span><%= book.title %></span>
+
+                <% } %>
+
+              </div>
+
+              <div class="bs-card-content">
+
+                <p class="bs-kicker">Permanent Access</p>
+
+                <h3 class="bs-book-title">
+                  <%= book.title %>
+                </h3>
+
+                <p class="bs-muted">
+                  By <%= book.author %>
+                </p>
+
+                <p class="bs-muted">
+                  Added <%= new Date(book.grantedAt).toLocaleDateString("en-GB") %>
+                </p>
+
+                <button
+                  class="bs-button"
+                  type="button"
+                  disabled
+                >
+                  Reader Coming Soon
+                </button>
+
+              </div>
+
+            </article>
+
+          <% }) %>
+
+        </div>
+
+      <% } %>
+
+    </section>
+
+  </main>
+
+  <%- include("../partials/footer") %>
+
+</body>
+</html>

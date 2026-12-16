@@ -1,5 +1,7 @@
 <%
-  const isConnectActive = ["/events", "/contact"].includes(currentPath);
+  const isConnectActive =
+  ["/events", "/contact", "/bookstore"].includes(currentPath) ||
+  currentPath.startsWith("/bookstore/");
 
   const isBibleExpositionActive =
     currentPath === "/bible-exposition" ||
@@ -1213,12 +1215,29 @@ html[data-theme="dark"]
             >
               Contact
             </a>
+            <a
+  href="/bookstore"
+  class="block px-4 py-3 border-t border-gray-100"
+>
+  Bookstore
+</a>
+
+<% if (isLoggedIn) { %>
+
+  <a
+    href="/bookstore/library"
+    class="block px-4 py-3 border-t border-gray-100"
+  >
+    My Library
+  </a>
+
+<% } %>
 
           </div>
         </div>
 
       </div>
-
+     
 
 
       <!-- MINISTRIES -->
@@ -1605,6 +1624,23 @@ html[data-theme="dark"]
           >
             Contact
           </a>
+          <a
+  href="/bookstore"
+  class="block px-6 py-3 border-t border-white/10 <%= currentPath === '/bookstore' || currentPath.startsWith('/bookstore/book/') ? 'is-active' : '' %>"
+>
+  Bookstore
+</a>
+
+<% if (isLoggedIn) { %>
+
+  <a
+    href="/bookstore/library"
+    class="block px-6 py-3 border-t border-white/10 <%= currentPath === '/bookstore/library' ? 'is-active' : '' %>"
+  >
+    My Library
+  </a>
+
+<% } %>
 
         </div>
 
