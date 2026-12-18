@@ -1,4 +1,68 @@
-<aside class="hidden lg:flex flex-col border-r border-gray-200 bg-white px-6 py-8 min-h-screen">
+<link rel="stylesheet" href="/css/admin-navigation.css" />
+
+<div class="admin-mobile-bar">
+
+  <button
+    type="button"
+    id="adminMenuToggle"
+    class="admin-menu-toggle"
+    aria-label="Open admin navigation"
+    aria-controls="adminSidebar"
+    aria-expanded="false"
+  >
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+
+  <div class="admin-mobile-brand">
+    <strong>Town Crier</strong>
+    <span>Admin Workspace</span>
+  </div>
+
+</div>
+
+<div
+  id="adminSidebarOverlay"
+  class="admin-sidebar-overlay"
+  aria-hidden="true"
+  hidden
+></div>
+
+<aside
+  id="adminSidebar"
+  aria-label="Admin navigation"
+  class="admin-responsive-sidebar hidden lg:flex flex-col border-r border-gray-200 bg-white px-6 py-8 min-h-screen"
+>
+
+  <button
+    type="button"
+    id="adminMenuClose"
+    class="admin-menu-close"
+    aria-label="Close admin navigation"
+  >
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  </button>
   <div class="mb-10">
     <a href="/admin" class="flex items-center gap-3">
       <div class="bg-[#6B46C1] h-12 w-12 flex items-center justify-center rounded-2xl text-white font-extrabold text-lg shadow-md">
@@ -145,3 +209,5 @@
     </div>
   </div>
 </aside>
+
+<script src="/js/admin-navigation.js" defer></script>
