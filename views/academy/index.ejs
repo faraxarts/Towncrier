@@ -713,11 +713,15 @@ html[data-theme="dark"]
      const isDavidicHarp =
        normalizedAcademySlug === "davidic-harp";
 
-     const isDavidicHarpLocked =
-       isDavidicHarp && !viewerIsAdmin;
+     const isDbwHub =
+       normalizedAcademySlug === "dbw-hub" ||
+       normalizedAcademySlug === "dbw";
+
+     const isAcademyLocked =
+       (isDavidicHarp || isDbwHub) && !viewerIsAdmin;
 %>
   <article
-    class="academy-card <%= isDavidicHarpLocked ? 'academy-card--coming-soon' : '' %>"
+    class="academy-card <%= isAcademyLocked ? 'academy-card--coming-soon' : '' %>"
   >
     <div class="academy-card__content">
       <h2 class="academy-card__title">
@@ -734,11 +738,15 @@ html[data-theme="dark"]
 
       <div class="academy-card__rule"></div>
 
-      <% if (isDavidicHarpLocked) { %>
+      <% if (isAcademyLocked) { %>
         <button
           type="button"
           class="academy-card__cta academy-card__cta--coming-soon"
-          data-davidic-harp-coming-soon
+          <% if (isDavidicHarp) { %>
+            data-davidic-harp-coming-soon
+          <% } else { %>
+            data-dbw-hub-coming-soon
+          <% } %>
         >
           <span>Coming Soon</span>
           <span aria-hidden="true">⏳</span>
@@ -903,6 +911,78 @@ html[data-theme="dark"]
     ) {
       openComingSoonModal();
     }
+  });
+</script>
+
+
+<!-- DBW Hub Coming Soon Popup (reuses the existing modal design) -->
+<div
+  id="dbw-hub-coming-soon-modal"
+  class="davidic-coming-soon-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="dbw-hub-coming-soon-title"
+  hidden
+>
+  <div class="davidic-coming-soon-modal__backdrop" data-dbw-coming-soon-close></div>
+  <div class="davidic-coming-soon-modal__dialog">
+    <button
+      type="button"
+      class="davidic-coming-soon-modal__close"
+      aria-label="Close Coming Soon message"
+      data-dbw-coming-soon-close
+    >×</button>
+
+    <div class="davidic-coming-soon-modal__icon" aria-hidden="true">📖</div>
+    <h2 id="dbw-hub-coming-soon-title" class="davidic-coming-soon-modal__title">
+      DBW Hub Is Coming Soon
+    </h2>
+    <p class="davidic-coming-soon-modal__text">
+      The Discipleship by the Word Academy is currently being prepared.
+      Courses and learning resources will become available when the programme is ready.
+    </p>
+    <button
+      type="button"
+      class="davidic-coming-soon-modal__button"
+      data-dbw-coming-soon-close
+    >Return to the Academy</button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("dbw-hub-coming-soon-modal");
+    if (!modal) return;
+
+    const closeButton = modal.querySelector(".davidic-coming-soon-modal__close");
+
+    function openDbwModal() {
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (closeButton) closeButton.focus();
+    }
+
+    function closeDbwModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (window.location.hash === "#dbw-hub-coming-soon") {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+
+    document.querySelectorAll("[data-dbw-hub-coming-soon]").forEach(function (button) {
+      button.addEventListener("click", openDbwModal);
+    });
+
+    modal.querySelectorAll("[data-dbw-coming-soon-close]").forEach(function (button) {
+      button.addEventListener("click", closeDbwModal);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !modal.hidden) closeDbwModal();
+    });
+
+    if (window.location.hash === "#dbw-hub-coming-soon") openDbwModal();
   });
 </script>
 

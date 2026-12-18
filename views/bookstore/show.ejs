@@ -95,12 +95,27 @@
 
             <% } else if (purchasesEnabled) { %>
 
-              <a
-                href="/bookstore/checkout/<%= book.slug %>"
-                class="bs-button"
-              >
-                Purchase Book
-              </a>
+  <% if (isLoggedIn) { %>
+
+    <a
+      href="/bookstore/checkout/<%= book.slug %>"
+      class="bs-button"
+    >
+      Purchase Book
+    </a>
+
+  <% } else { %>
+
+    <a
+      href="/bookstore/checkout/<%= book.slug %>"
+      class="bs-button open-auth-modal"
+      data-modal-mode="register"
+      data-redirect-after-auth="/bookstore/checkout/<%= book.slug %>"
+    >
+      Purchase Book
+    </a>
+
+  <% } %>
 
             <% } else { %>
 
@@ -142,7 +157,12 @@
 
   </main>
 
-  <%- include("../partials/footer") %>
+    <%- include("../partials/footer") %>
+
+  <% if (!isLoggedIn) { %>
+    <%- include("../partials/auth-modal") %>
+    <script src="/js/auth-modal.js"></script>
+  <% } %>
 
 </body>
 </html>

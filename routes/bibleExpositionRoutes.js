@@ -1,5 +1,7 @@
 const express = require("express");
-const { isAuthenticated } = require("../middleware/authMiddleware");
+
+const { isAdmin } = require("../middleware/adminMiddleware");
+
 const {
   getLibrary,
   getBook,
@@ -9,11 +11,18 @@ const {
 
 const router = express.Router();
 
-router.use(isAuthenticated);
+// Bible Exposition is available to administrators only.
+router.use(isAdmin);
 
 router.get("/", getLibrary);
+
 router.get("/books/:bookSlug", getBook);
-router.get("/books/:bookSlug/chapters/:chapter", getChapter);
+
+router.get(
+  "/books/:bookSlug/chapters/:chapter",
+  getChapter
+);
+
 router.get("/:slug", getExposition);
 
 module.exports = router;

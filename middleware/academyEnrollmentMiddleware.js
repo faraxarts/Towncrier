@@ -1,7 +1,10 @@
 const Academy = require("../models/Academy");
 const AcademyEnrollment = require("../models/AcademyEnrollment");
+const {
+  restrictDavidicHarpAccess,
+} = require("./davidicHarpAccessMiddleware");
 
-async function loadAcademyBySlug(req, res, next) {
+async function resolveAcademyBySlug(req, res, next) {
   try {
     const academy = await Academy.findOne({
       slug: req.params.academySlug,
@@ -20,7 +23,20 @@ async function loadAcademyBySlug(req, res, next) {
     res.status(500).send("Server error");
   }
 }
+function loadAcademyBySlug(req, res, next) {
+  return restrictDavidicHarpAccess(
+    req,
+    res,
+    (error) => {
+      if (error) {
+        return next(error);
+      }
 
+      return resolveAcademyBySlug(req, res, next);
+    },
+    req.params.academySlug
+  );
+}
 async function requireAcademyEnrollmentPage(req, res, next) {
   try {
     const academy =

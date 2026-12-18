@@ -3,7 +3,9 @@ function isAuthenticated(req, res, next) {
     return next();
   }
 
-  return res.status(401).json({ message: "Unauthorized. Please login." });
+  return res.status(401).json({
+    message: "Unauthorized. Please login.",
+  });
 }
 
 function requireAuthPage(req, res, next) {
@@ -11,7 +13,14 @@ function requireAuthPage(req, res, next) {
     return next();
   }
 
-  return res.redirect("/hub");
+  if (req.originalUrl.startsWith("/bookstore/")) {
+    return res.redirect(303, "/bookstore");
+  }
+
+  return res.redirect(303, "/hub");
 }
 
-module.exports = { isAuthenticated, requireAuthPage };
+module.exports = {
+  isAuthenticated,
+  requireAuthPage,
+};
