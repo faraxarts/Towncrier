@@ -176,6 +176,31 @@ bookPurchaseSchema.index(
   { unique: true, sparse: true }
 );
 
+bookPurchaseSchema.index(
+  {
+    user: 1,
+    book: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: {
+      status: {
+        $in: ["initiated", "pending", "approved"],
+      },
+    },
+  }
+);
+
+bookPurchaseSchema.index(
+  { "manualPayment.transactionNumber": 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      paymentMethod: "manual",
+      status: "approved",
+    },
+  }
+);
 module.exports = mongoose.model(
   "BookPurchase",
   bookPurchaseSchema

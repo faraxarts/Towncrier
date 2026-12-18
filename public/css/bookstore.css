@@ -453,3 +453,346 @@ html[data-theme="dark"] .bs-page {
     padding: 20px;
   }
 }
+
+.bs-checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.bs-checkout-panel {
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-border);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.bs-checkout-panel > * + * {
+  margin-top: 20px;
+}
+
+.bs-notice {
+  background: var(--bs-soft);
+  border: 1px solid var(--bs-border);
+  border-radius: 12px;
+  padding: 20px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.bs-notice strong {
+  color: var(--bs-heading);
+}
+
+.bs-notice p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.bs-bank-details {
+  border: 1px solid var(--bs-border);
+  border-radius: 12px;
+  padding: 20px;
+  background: var(--bs-soft);
+}
+
+.bs-bank-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.bs-bank-details > div:last-child {
+  border-bottom: 0;
+}
+
+.bs-bank-details span {
+  font-size: 12px;
+  color: var(--bs-muted);
+}
+
+.bs-bank-details strong {
+  color: var(--bs-heading);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.bs-payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bs-payment-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--bs-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bs-payment-form input,
+.bs-payment-form textarea {
+  width: 100%;
+  min-width: 0;
+  background: var(--bs-bg);
+  border: 1px solid var(--bs-border);
+  border-radius: 10px;
+  padding: 13px;
+  color: var(--bs-heading);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.bs-payment-form input:focus,
+.bs-payment-form textarea:focus {
+  outline: 2px solid var(--bs-purple);
+  outline-offset: 2px;
+}
+
+.bs-payment-form small {
+  color: var(--bs-muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.bs-order-cover {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .bs-checkout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bs-checkout-panel {
+    padding: 20px;
+  }
+
+  .bs-checkout-grid > aside {
+    grid-row: 1;
+  }
+}
+
+/* Protected digital book reader */
+
+.bs-reader-shell {
+  padding-block: 40px 70px;
+}
+
+.bs-reader-heading {
+  margin-bottom: 28px;
+}
+
+.bs-reader-heading .bs-title {
+  font-size: clamp(36px, 5vw, 56px);
+  margin-bottom: 10px;
+}
+
+.bs-reader {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bs-surface, #ffffff);
+  border: 1px solid var(--bs-border);
+  border-radius: 16px;
+}
+
+.bs-reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--bs-surface, #ffffff);
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.bs-reader-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bs-reader-controls button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--bs-border);
+  border-radius: 8px;
+  background: var(--bs-soft, #f3f2f6);
+  color: var(--bs-heading);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bs-reader-controls button:hover:not(:disabled) {
+  border-color: var(--bs-purple);
+  color: var(--bs-purple);
+}
+
+.bs-reader-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bs-page-counter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--bs-muted);
+  font-size: 13px;
+}
+
+.bs-page-counter input {
+  width: 54px;
+  min-height: 38px;
+  padding: 5px;
+  text-align: center;
+  border: 1px solid var(--bs-border);
+  border-radius: 8px;
+  background: var(--bs-bg);
+  color: var(--bs-heading);
+  font-size: 13px;
+  appearance: textfield;
+}
+
+.bs-page-counter input::-webkit-inner-spin-button,
+.bs-page-counter input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+#zoomLevel {
+  min-width: 45px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--bs-muted);
+}
+
+.bs-reader-status {
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--bs-muted);
+}
+
+.bs-reader-viewport {
+  min-height: 300px;
+  max-height: 82vh;
+  overflow: auto;
+  padding: 16px;
+  background: #e6e5e9;
+  overscroll-behavior: contain;
+}
+
+html[data-theme="dark"] .bs-reader,
+html[data-theme="dark"] .bs-reader-toolbar {
+  background: #1a1a23;
+}
+
+html[data-theme="dark"] .bs-reader-controls button {
+  background: #20202a;
+}
+
+html[data-theme="dark"] .bs-reader-viewport {
+  background: #101018;
+}
+
+.bs-reader-viewport canvas {
+  display: block;
+  max-width: none;
+  margin: 0 auto;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+.bs-reader [hidden] {
+  display: none !important;
+}
+
+.bs-reader-footer {
+  padding: 16px;
+  border-top: 1px solid var(--bs-border);
+  text-align: center;
+  color: var(--bs-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.bs-reader-copyright {
+  margin-top: 20px;
+  color: var(--bs-muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.bs-reader:fullscreen {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.bs-reader:fullscreen .bs-reader-viewport {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+@media (max-width: 640px) {
+  .bs-reader-shell {
+    padding-inline: 12px;
+    padding-block: 28px 48px;
+  }
+
+  .bs-reader-heading {
+    padding-inline: 12px;
+  }
+
+  .bs-reader-shell > .bs-back {
+    margin-left: 12px;
+  }
+
+  .bs-reader-toolbar {
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 8px;
+  }
+
+  .bs-reader-controls {
+    gap: 5px;
+  }
+
+  .bs-reader-controls button {
+    min-width: 34px;
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .bs-reader-viewport {
+    max-height: 75vh;
+  }
+
+  .bs-reader-copyright {
+    padding-inline: 12px;
+  }
+}

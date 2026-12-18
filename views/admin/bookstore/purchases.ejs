@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Book Purchases | Admin</title>
+
+  <link rel="stylesheet" href="/css/style.css" />
+
+</head>
+
+<body class="bg-[#f7f7f8] text-gray-900">
+
+  <div class="min-h-screen lg:grid lg:grid-cols-[280px_1fr]">
+
+    <%- include("../partials/admin-sidebar") %>
+
+    <main class="px-6 py-8 md:px-10 lg:px-12">
+
+      <div class="mx-auto max-w-7xl">
+
+        <a
+          href="/admin/bookstore"
+          class="font-semibold text-[#6B46C1]"
+        >
+          &larr; Back to Bookstore
+        </a>
+
+        <h1 class="mt-6 text-4xl font-extrabold">
+          Book Purchases
+        </h1>
+
+        <p class="mt-2 text-slate-600">
+          Verify payments and grant permanent reading access.
+        </p>
+
+        <% if (success) { %>
+
+          <div class="mt-6 rounded-xl bg-green-50 p-5 text-green-700">
+            Payment <%= success %> successfully.
+          </div>
+
+        <% } %>
+
+        <div class="my-8 flex flex-wrap gap-3">
+
+          <% ["pending", "approved", "rejected", "initiated"].forEach(item => { %>
+
+            <a
+              href="/admin/bookstore/purchases?status=<%= item %>"
+              class="rounded-xl border px-5 py-3 font-semibold capitalize <%= status === item ? 'bg-[#6B46C1] text-white' : 'bg-white text-gray-700' %>"
+            >
+              <%= item %>
+            </a>
+
+          <% }) %>
+
+        </div>
+
+        <% if (!purchases.length) { %>
+
+          <div class="rounded-2xl border bg-white p-10 text-center">
+            No <%= status %> purchases found.
+          </div>
+
+        <% } %>
+
+        <div class="space-y-5">
+
+          <% purchases.forEach(purchase => { %>
+
+            <article class="rounded-2xl border bg-white p-6">
+
+              <p class="text-sm font-bold uppercase text-[#6B46C1]">
+                <%= purchase.status %>
+              </p>
+
+              <h2 class="mt-2 text-2xl font-bold">
+                <%= purchase.book?.title || "Publication" %>
+              </h2>
+
+              <p class="mt-2">
+                Customer:
+                <%= purchase.user?.name || purchase.user?.email || "Unknown user" %>
+              </p>
+
+              <p>
+                Email: <%= purchase.user?.email || "" %>
+              </p>
+
+              <p class="mt-3 font-bold">
+                <%= new Intl.NumberFormat("en-NG", {
+                  style: "currency",
+                  currency: purchase.currency
+                }).format(purchase.amount / 100) %>
+              </p>
+
+              <div
+                class="mt-4 rounded-xl bg-gray-100 p-5"
+                style="overflow-wrap:anywhere;line-height:1.9;"
+              >
+
+                <p>Reference: <%= purchase.reference %></p>
+
+                <p>
+                  Payer:
+                  <%= purchase.manualPayment?.payerName || "Not submitted" %>
+                </p>
+
+                <p>
+                  Transaction:
+                  <%= purchase.manualPayment?.transactionNumber || "Not submitted" %>
+                </p>
+
+                <p>
+                  Transfer date:
+                  <%= purchase.manualPayment?.transferDate
+                    ? new Date(purchase.manualPayment.transferDate).toLocaleDateString("en-GB")
+                    : "Not submitted" %>
+                </p>
+
+                <p>
+                  Note: <%= purchase.manualPayment?.note || "None" %>
+                </p>
+
+                <% if (purchase.reviewNote) { %>
+                  <p>Review note: <%= purchase.reviewNote %></p>
+                <% } %>
+
+              </div>
+
+              <% if (purchase.manualPayment?.proof?.publicId) { %>
+
+                <a
+                  href="/admin/bookstore/purchases/<%= purchase._id %>/proof"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-4 inline-block font-semibold text-[#6B46C1]"
+                >
+                  View Payment Receipt
+                </a>
+
+              <% } %>
+
+              <% if (purchase.status === "pending") { %>
+
+                <div class="mt-6 space-y-5">
+
+                  <form
+                    method="POST"
+                    action="/admin/bookstore/purchases/<%= purchase._id %>/approve"
+                    onsubmit="return confirm('Approve payment and grant permanent book access?');"
+                  >
+
+                    <input
+                      type="hidden"
+                      name="_csrf"
+                      value="<%= csrfToken %>"
+                    />
+
+                    <label class="block mb-4">
+
+                      <input
+                        type="checkbox"
+                        name="confirmPayment"
+                        value="yes"
+                        required
+                      />
+
+                      I have confirmed receipt of the correct amount
+                      in the ministry's bank account.
+
+                    </label>
+
+                    <button
+                      type="submit"
+                      class="rounded-xl bg-green-700 px-6 py-3 font-bold text-white"
+                    >
+                      Approve Payment
+                    </button>
+
+                  </form>
+
+                  <form
+                    method="POST"
+                    action="/admin/bookstore/purchases/<%= purchase._id %>/reject"
+                  >
+
+                    <input
+                      type="hidden"
+                      name="_csrf"
+                      value="<%= csrfToken %>"
+                    />
+
+                    <textarea
+                      name="reason"
+                      required
+                      maxlength="1000"
+                      placeholder="Reason for rejecting payment"
+                      class="w-full rounded-xl border p-4"
+                      rows="2"
+                    ></textarea>
+
+                    <button
+                      type="submit"
+                      class="mt-3 rounded-xl border border-red-200 px-6 py-3 font-bold text-red-700"
+                    >
+                      Reject Payment
+                    </button>
+
+                  </form>
+
+                </div>
+
+              <% } %>
+
+            </article>
+
+          <% }) %>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

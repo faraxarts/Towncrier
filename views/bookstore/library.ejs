@@ -113,13 +113,12 @@
                   Added <%= new Date(book.grantedAt).toLocaleDateString("en-GB") %>
                 </p>
 
-                <button
-                  class="bs-button"
-                  type="button"
-                  disabled
-                >
-                  Reader Coming Soon
-                </button>
+                <a
+  href="/bookstore/read/<%= book.slug %>"
+  class="bs-button"
+>
+  Read Book
+</a>
 
               </div>
 

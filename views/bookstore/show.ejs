@@ -86,8 +86,20 @@
 
             <% if (book.owned) { %>
 
-              <a href="/bookstore/library" class="bs-button">
-                Open My Library
+              <a
+                href="/bookstore/read/<%= book.slug %>"
+                class="bs-button"
+              >
+                Read Book
+              </a>
+
+            <% } else if (purchasesEnabled) { %>
+
+              <a
+                href="/bookstore/checkout/<%= book.slug %>"
+                class="bs-button"
+              >
+                Purchase Book
               </a>
 
             <% } else { %>

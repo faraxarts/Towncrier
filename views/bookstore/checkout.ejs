@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+
+  <title>Checkout | TCEM Bookstore</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/bookstore.css" />
+
+</head>
+
+<body>
+
+  <%- include("../partials/header") %>
+
+  <main class="bs-page">
+
+    <div class="bs-shell bs-section">
+
+      <a href="/bookstore/book/<%= book.slug %>" class="bs-back">
+        &larr; Back to Book
+      </a>
+
+      <p class="bs-kicker">Secure Checkout</p>
+
+      <h1 class="bs-title">Complete your purchase</h1>
+
+      <p class="bs-intro">
+        Purchase your publication and receive permanent online reading access.
+      </p>
+
+      <div class="bs-checkout-grid">
+
+        <section class="bs-checkout-panel">
+
+          <% if (purchase?.status === "pending") { %>
+
+            <div class="bs-notice">
+              <h2 class="bs-heading">Payment under review</h2>
+
+              <p>
+                Your payment details have been submitted successfully.
+                Once the administrator verifies your transfer,
+                the publication will appear in My Library.
+              </p>
+
+              <p>
+                Reference: <strong><%= purchase.reference %></strong>
+              </p>
+            </div>
+
+            <a href="/bookstore/library" class="bs-button">
+              Open My Library
+            </a>
+
+          <% } else if (purchase?.status === "approved") { %>
+
+            <h2 class="bs-heading">Payment approved</h2>
+
+            <p>Your payment has been verified.</p>
+
+            <a href="/bookstore/library" class="bs-button">
+              Open My Library
+            </a>
+
+          <% } else if (!purchase || ["rejected", "failed", "refunded"].includes(purchase.status)) { %>
+
+            <h2 class="bs-heading">Payment method</h2>
+
+            <% if (purchase?.status === "rejected") { %>
+
+              <div class="bs-notice">
+                <p>Your previous payment could not be verified.</p>
+
+                <p><%= purchase.reviewNote %></p>
+              </div>
+
+            <% } %>
+
+            <% if (bankReady) { %>
+
+              <form
+                method="POST"
+                action="/bookstore/checkout/<%= book.slug %>/start"
+                class="bs-payment-form"
+              >
+
+                <input
+                  type="hidden"
+                  name="_csrf"
+                  value="<%= csrfToken %>"
+                />
+
+                <div class="bs-notice">
+                  <strong>Manual Bank Transfer</strong>
+
+                  <p>
+                    Transfer the required amount to the ministry's
+                    bank account and submit your receipt.
+                  </p>
+                </div>
+
+                <button class="bs-button" type="submit">
+                  Continue with Bank Transfer
+                </button>
+
+              </form>
+
+            <% } else { %>
+
+              <p>
+                Payments are temporarily unavailable.
+                Please check back later.
+              </p>
+
+            <% } %>
+
+            <div class="bs-notice">
+
+              <strong>Online Card Payment</strong>
+
+              <p>Coming soon.</p>
+
+            </div>
+
+          <% } else if (purchase.status === "initiated") { %>
+
+            <h2 class="bs-heading">Bank transfer details</h2>
+
+            <% if (bankReady) { %>
+
+              <div class="bs-bank-details">
+
+                <div>
+                  <span>Bank Name</span>
+                  <strong><%= bank.bankName %></strong>
+                </div>
+
+                <div>
+                  <span>Account Name</span>
+                  <strong><%= bank.accountName %></strong>
+                </div>
+
+                <div>
+                  <span>Account Number</span>
+                  <strong><%= bank.accountNumber %></strong>
+                </div>
+
+                <div>
+                  <span>Amount</span>
+                  <strong><%= formattedPrice %></strong>
+                </div>
+
+                <div>
+                  <span>Payment Reference</span>
+                  <strong><%= purchase.reference %></strong>
+                </div>
+
+              </div>
+
+              <p class="bs-muted">
+                Include your payment reference in the transfer
+                narration where possible.
+              </p>
+
+            <% } %>
+
+            <h2 class="bs-heading">Submit payment proof</h2>
+
+            <form
+              method="POST"
+              action="/bookstore/purchase/<%= purchase._id %>/submit"
+              enctype="multipart/form-data"
+              class="bs-payment-form"
+            >
+
+              <input
+                type="hidden"
+                name="_csrf"
+                value="<%= csrfToken %>"
+              />
+
+              <label>
+                Account holder's name
+
+                <input
+                  name="payerName"
+                  type="text"
+                  required
+                  maxlength="200"
+                />
+              </label>
+
+              <label>
+                Transaction reference
+
+                <input
+                  name="transactionNumber"
+                  type="text"
+                  required
+                  maxlength="200"
+                />
+              </label>
+
+              <label>
+                Transfer date
+
+                <input
+                  name="transferDate"
+                  type="date"
+                  required
+                />
+              </label>
+
+              <label>
+                Payment receipt
+
+                <input
+                  name="proof"
+                  type="file"
+                  accept="image/jpeg,image/png,application/pdf"
+                  required
+                />
+
+                <small>JPG, PNG or PDF. Maximum 5 MB.</small>
+              </label>
+
+              <label>
+                Additional information (optional)
+
+                <textarea
+                  name="note"
+                  rows="3"
+                  maxlength="1000"
+                ></textarea>
+              </label>
+
+              <button class="bs-button" type="submit">
+                Submit Payment for Verification
+              </button>
+
+            </form>
+
+          <% } %>
+
+        </section>
+
+        <aside class="bs-checkout-panel">
+
+          <p class="bs-kicker">Order Summary</p>
+
+          <% if (book.cover?.url) { %>
+
+            <img
+              class="bs-order-cover"
+              src="<%= book.cover.url %>"
+              alt="<%= book.title %>"
+            />
+
+          <% } %>
+
+          <h2 class="bs-book-title">
+            <%= book.title %>
+          </h2>
+
+          <p class="bs-muted">
+            By <%= book.author %>
+          </p>
+
+          <div class="bs-price">
+            <strong><%= formattedPrice %></strong>
+          </div>
+
+          <div class="bs-benefits">
+            <p>✓ One-time payment</p>
+            <p>✓ Permanent reading access</p>
+            <p>✓ Available across your devices</p>
+            <p>✓ No recurring subscription</p>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <%- include("../partials/footer") %>
+
+</body>
+</html>

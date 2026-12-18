@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, noarchive" />
+
+  <title><%= book.title %> | TCEM Digital Library</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/bookstore.css" />
+
+</head>
+
+<body>
+
+  <%- include("../partials/header") %>
+
+  <main class="bs-page">
+
+    <div class="bs-shell bs-reader-shell">
+
+      <a href="/bookstore/library" class="bs-back">
+        &larr; Back to My Library
+      </a>
+
+      <header class="bs-reader-heading">
+
+        <p class="bs-kicker">TCEM Digital Library</p>
+
+        <h1 class="bs-title">
+          <%= book.title %>
+        </h1>
+
+        <p class="bs-muted">
+          By <%= book.author %> &middot; Digital Edition
+        </p>
+
+      </header>
+
+      <section
+        class="bs-reader"
+        id="bookReader"
+        data-pdf-url="/bookstore/read/<%= book.slug %>/pdf"
+      >
+
+        <div class="bs-reader-toolbar">
+
+          <div class="bs-reader-controls">
+
+            <button
+              id="previousPage"
+              type="button"
+              aria-label="Previous page"
+              disabled
+            >
+              &larr;
+            </button>
+
+            <div class="bs-page-counter">
+
+              <input
+                id="pageNumber"
+                type="number"
+                min="1"
+                value="1"
+                aria-label="Page number"
+                disabled
+              />
+
+              <span>/</span>
+              <span id="pageCount">--</span>
+
+            </div>
+
+            <button
+              id="nextPage"
+              type="button"
+              aria-label="Next page"
+              disabled
+            >
+              &rarr;
+            </button>
+
+          </div>
+
+          <div class="bs-reader-controls">
+
+            <button
+              id="zoomOut"
+              type="button"
+              aria-label="Zoom out"
+              disabled
+            >
+              &minus;
+            </button>
+
+            <span id="zoomLevel">100%</span>
+
+            <button
+              id="zoomIn"
+              type="button"
+              aria-label="Zoom in"
+              disabled
+            >
+              +
+            </button>
+
+            <button
+              id="fitPage"
+              type="button"
+              disabled
+            >
+              Fit
+            </button>
+
+            <button
+              id="fullscreen"
+              type="button"
+            >
+              Fullscreen
+            </button>
+
+          </div>
+
+        </div>
+
+        <div
+          id="readerStatus"
+          class="bs-reader-status"
+          role="status"
+          aria-live="polite"
+        >
+          Loading your publication...
+        </div>
+
+        <div
+          id="readerViewport"
+          class="bs-reader-viewport"
+          tabindex="0"
+          aria-label="Publication reading area"
+        >
+
+          <canvas
+            id="pdfCanvas"
+            aria-label="Current publication page"
+            hidden
+          ></canvas>
+
+        </div>
+
+        <div class="bs-reader-footer">
+
+          Personal reading access &middot;
+          Town Crier Evangelical Ministries
+
+        </div>
+
+      </section>
+
+      <p class="bs-reader-copyright">
+
+        This publication is provided for your personal use.
+        Unauthorised reproduction and redistribution are prohibited.
+
+      </p>
+
+    </div>
+
+  </main>
+
+  <%- include("../partials/footer") %>
+
+  <script type="module" src="/js/bookReader.mjs"></script>
+
+</body>
+
+</html>
