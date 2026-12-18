@@ -125,20 +125,6 @@ async function getLibrary(req, res, next) {
       .sort({ grantedAt: -1 })
       .lean();
 
-      console.log("[Bookstore Library Debug]", {
-  sessionUserId: String(req.session.userId),
-  database: BookAccess.db.name,
-  collection: BookAccess.collection.name,
-  accessRecordsFound: accessRecords.length,
-  records: accessRecords.map(record => ({
-    accessId: String(record._id),
-    bookId: record.book
-      ? String(record.book._id)
-      : null,
-    source: record.source,
-    status: record.status,
-  })),
-});
 
     const books = accessRecords
       .filter(record => record.book)
