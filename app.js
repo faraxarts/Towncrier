@@ -25,6 +25,7 @@ const adminBibleExpositionRoutes = require("./routes/adminBibleExpositionRoutes"
 const adminBookstoreRoutes = require("./routes/adminBookstoreRoutes");
 const bookPurchaseRoutes = require("./routes/bookPurchaseRoutes");
 
+
 const adminBookPurchaseRoutes = require("./routes/adminBookPurchaseRoutes");
 
 const AcademyEnrollment = require("./models/AcademyEnrollment");
@@ -35,7 +36,9 @@ const Academy = require("./models/Academy");
 const Event = require("./models/Event");
 const User = require("./models/user");
 const ministryLead = require("./data/ministryLead");
-
+const {
+  getNotificationFilterForUser,
+} = require("./services/notificationVisibilityService");
 const app = express();
 app.disable("x-powered-by");
 const SITE_URL = process.env.SITE_URL || "https://towncrier-jtbc.onrender.com";
@@ -259,26 +262,11 @@ app.use(async (req, res, next) => {
     res.locals.currentUser = user;
     res.locals.isAdmin = user.role === "admin";
 
-    let notificationFilter = { isPublished: true };
-
-    if (!res.locals.isAdmin) {
-      const academyIds = await AcademyEnrollment.find({
-        user: req.session.userId,
-        status: "active",
-      }).distinct("academy");
-
-      notificationFilter = {
-        isPublished: true,
-        $or: [{ audience: "all" }],
-      };
-
-      if (academyIds.length) {
-        notificationFilter.$or.push({
-          audience: "academy",
-          academy: { $in: academyIds },
-        });
-      }
-    }
+    const notificationFilter =
+  await getNotificationFilterForUser(
+    req.session.userId,
+    res.locals.isAdmin
+  );
 
     const [recentNotifications, allRelevantNotifications] = await Promise.all([
       Notification.find(notificationFilter)

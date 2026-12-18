@@ -1,32 +1,10 @@
-const Academy = require("../models/Academy");
-const AcademyEnrollment = require("../models/AcademyEnrollment");
 const Notification = require("../models/Notification");
 const UserNotification = require("../models/UserNotification");
 
-async function getNotificationFilterForUser(userId, isAdmin = false) {
-  if (isAdmin) {
-    return { isPublished: true };
-  }
+const {
+  getNotificationFilterForUser,
+} = require("../services/notificationVisibilityService");
 
-  const academyIds = await AcademyEnrollment.find({
-    user: userId,
-    status: "active",
-  }).distinct("academy");
-
-  const filter = {
-    isPublished: true,
-    $or: [{ audience: "all" }],
-  };
-
-  if (academyIds.length) {
-    filter.$or.push({
-      audience: "academy",
-      academy: { $in: academyIds },
-    });
-  }
-
-  return filter;
-}
 
 exports.getUserNotifications = async (req, res) => {
   try {
