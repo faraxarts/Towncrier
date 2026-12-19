@@ -40,6 +40,13 @@ const {
   getNotificationFilterForUser,
 } = require("./services/notificationVisibilityService");
 const app = express();
+const liveVideoId = (process.env.TCEM_LIVE_VIDEO_ID || "").trim();
+
+app.locals.tcemLiveVideoId =
+  /^[A-Za-z0-9_-]{11}$/.test(liveVideoId)
+    ? liveVideoId
+    : "";
+
 app.disable("x-powered-by");
 const SITE_URL = process.env.SITE_URL || "https://towncrier-jtbc.onrender.com";
 

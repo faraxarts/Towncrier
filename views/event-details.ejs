@@ -144,6 +144,10 @@
     </div>
   </section>
 
+  <% if (event && event.title && /overcomers/i.test(event.title)) { %>
+  <%- include("partials/overcomers-live") %>
+<% } %>
+
   <section class="pb-16 md:pb-20">
     <div class="max-w-7xl mx-auto px-6 md:px-16">
       <div class="bg-white border border-gray-100 rounded-[28px] shadow-sm p-8 md:p-12">
